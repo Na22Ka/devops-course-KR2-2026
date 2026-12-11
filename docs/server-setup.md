@@ -431,14 +431,14 @@ VirtualBox снова 2222. Проверены SSH по ключу, FQDN, адр
 ## 15. Ansible
 
 Управляющий узел — WSL DevOpsHost, проект размещается в Linux-файловой системе.
-Управляемый узел — отдельная копия VirtualBox devops-vm-pr11 из 01-clean-install.
+Управляемый узел — отдельная VM VirtualBox devops-pr11-clean из проверенного образа Ubuntu 24.04 LTS. Host-only 192.168.56.42.
 
 Каталог ansible содержит роли base, ssh, nginx и app. Bootstrap использует
-студенческую учётную запись student. Prod использует devops, локальный SSH-ключ
+студенческую учётную запись student и открытый ключ cloud-init. Prod использует devops, локальный SSH-ключ
 и проверку ключа хоста. Образ ghcr.io/na22ka/devops-ci-app выбирается по SHA
 ea919df3691f58113616d95e2e5456d397d4170f. Приложение доступно через Nginx на порту 80, контейнер опубликован
 только на 127.0.0.1:5000. Путь проверки — /health.
 
 Запускать из ansible: ansible-galaxy collection install -r requirements.yml,
-ansible-playbook -i inventory/bootstrap.ini site.yml --ask-pass --ask-become-pass,
+ansible-playbook -i inventory/bootstrap.ini site.yml -e "ansible_private_key_file=$HOME/.ssh/devops_vm",
 ansible-playbook site.yml и ansible-playbook verify.yml.
